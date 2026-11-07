@@ -766,6 +766,52 @@ body.admin .op-f>.btn{min-height:44px}
 @media(max-width:1040px){body.admin .ctrl-courts{grid-template-columns:repeat(2,minmax(0,1fr))}body.admin .ctrl-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){body.admin .ctrl-hero{padding:22px 18px;border-radius:16px}body.admin .ctrl-status{white-space:normal}body.admin .ctrl-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.admin .ctrl-stat{padding:12px}body.admin .ctrl-stat strong{font-size:1.7rem}body.admin .ctrl-courts{grid-template-columns:1fr}body.admin .ctrl-main{min-height:0}body.admin .ctrl-tools{align-items:stretch}body.admin .ctrl-tool-actions{width:100%}body.admin .ctrl-tool-actions .btn{flex:1}body.admin .ctrl-dialog{padding:16px}body.admin .ctrl-dialog .op-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body.admin .ctrl-dialog .op-lbl{max-width:100%}body.admin .ctrl-dialog .op-lbl input{width:100%}body.admin .ctrl-dialog .op-f .btn{grid-column:1/-1}}
 /* DINKABALEN_ADMIN_CSS_END */
+/* Registration is scoped to private Admin, never shipped in public Player Portal. */
+.reg-wrap{padding:26px max(24px,3vw) 70px;max-width:1720px;margin:auto;color:#0b2039}
+.reg-intro{background:linear-gradient(115deg,#0a1c36,#1a526a);color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.reg-eyebrow{color:#c6fa16;text-transform:uppercase;font-size:11px;font-weight:900;letter-spacing:2px}
+.reg-intro h1{font-family:inherit;font-weight:900;font-size:clamp(27px,3vw,46px);line-height:1.05;margin:12px 0}
+.reg-intro h1 span{color:#c6f719}
+.reg-intro p{font-size:14px;max-width:660px;line-height:1.55;color:#d5e6f5}
+.reg-stats{display:flex;gap:12px;flex-wrap:wrap}
+.reg-stats div{min-width:110px;border:1px solid #ffffff30;border-radius:14px;padding:14px 18px;display:flex;flex-direction:column}
+.reg-stats strong{font-size:30px;font-weight:900;color:#fff}
+.reg-stats span{font-size:11px;color:#cedded}
+.reg-advisory{background:#ecf6e6;color:#2a4f28;border:1px solid #c2e1b2;border-radius:12px;padding:13px 16px;margin:16px 0;font-size:13px}
+.reg-advisory.reg-error{background:#fff3ea;border-color:#f2c9aa;color:#8c3e17}
+.reg-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:20px 0}
+.reg-controls label{font-size:12px;font-weight:700;color:#334b61}
+.reg-controls input,.reg-controls select,.reg-dialog input,.reg-dialog select{min-height:44px;padding:10px 12px;border:1px solid #cbd7e1;border-radius:10px;background:white;color:#102c43;font:inherit;font-size:14px}
+.reg-controls input{min-width:min(320px,80vw)}
+.reg-count{margin-left:auto;color:#536c81;font-size:13px}
+.reg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.reg-slot{background:white;border-radius:16px;border:1px solid #dce5ef;padding:16px;box-shadow:0 10px 20px #0a23350c;min-width:0}
+.reg-slot-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.reg-code{font-size:16px;font-weight:900;color:#0e2a4a}
+.reg-chip{font-size:10px;font-weight:800;border-radius:50px;padding:5px 8px;white-space:nowrap}
+.reg-confirmed{color:#14643f;background:#ddf5ea}.reg-unconfirmed{color:#885d06;background:#fff1c6}
+.reg-slot small{display:block;color:#647a8b;font-size:11px;margin:7px 0 13px}
+.reg-player{font-weight:700;padding:8px 0;border-bottom:1px solid #e9edf2;font-size:14px}
+.reg-edit,.reg-primary,.reg-transfer button,.reg-close{border:0;border-radius:10px;min-height:44px;padding:10px 14px;cursor:pointer;font:inherit;font-weight:800}
+.reg-edit{width:100%;background:#c3f000;color:#14233d;margin-top:14px}
+.reg-edit:hover,.reg-primary:hover{filter:brightness(.96)}
+.reg-dialog{border:0;border-radius:20px;padding:22px;box-shadow:0 30px 90px #0006;width:min(650px,calc(100vw - 24px));max-height:85vh;overflow:auto;color:#172c42}
+.reg-dialog::backdrop{background:#08192ab8;backdrop-filter:blur(3px)}
+.reg-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reg-dialog-head small{font-size:11px;font-weight:900;letter-spacing:1px;color:#487189}
+.reg-dialog-head h2{font-size:24px;margin:4px 0 12px}
+.reg-close{background:#eff4f8}
+.reg-dialog h3{font-size:16px;margin:18px 0 10px}
+.reg-dialog label{display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:12px;font-weight:700}
+.reg-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reg-primary{background:#c3f000;width:100%;margin-top:10px}
+.reg-transfer{margin-top:24px;padding-top:14px;border-top:1px solid #dce5e9}
+.reg-transfer p,.reg-warning,.reg-foot{color:#63768c;font-size:12px;line-height:1.55}
+.reg-transfer button{background:#0d2948;color:white;width:100%;margin-top:7px}
+.reg-warning{color:#97600e;background:#fff6dc;border-radius:9px;padding:10px 12px}
+.reg-foot{padding:18px 0}.reg-empty{color:#586e7c}
+@media(max-width:650px){.reg-wrap{padding:16px 12px 40px}.reg-intro{flex-direction:column;align-items:stretch;padding:24px 20px}.reg-stats div{flex:1;min-width:65px}.reg-fields{grid-template-columns:1fr}.reg-controls{align-items:stretch}.reg-controls label{width:100%}.reg-controls input,.reg-controls select{width:100%}.reg-count{margin-left:0}}
+
 </style>
 </head>
 <body>
@@ -877,6 +923,7 @@ const SCHEDULE = [
 const RESULTS = {
 };
 const PUBLISHED_AT = null;   // e.g. '2026-11-07T19:42:00+08:00'. Set by Publish player portal.
+const PUBLISHED_ROSTER_OVERRIDES = {};
 const PUBLISH_REVISION = null;   // publication number, increases with every validated publish
 /* ===================================================================== */
 
@@ -918,7 +965,7 @@ function demoData() {
   return { roster, results };
 }
 const DEMO = demo ? demoData() : null;
-const roster = demo ? DEMO.roster : ROSTER;
+let roster = demo ? DEMO.roster : ROSTER;
 const STORE_KEY = 'dinkabalen-2026-results-v1';
 const PREV_KEY = STORE_KEY + ':prev';   // last good copy, written before every save
 const STORE_VERSION = 2;
@@ -929,8 +976,9 @@ function hashResults(r) { const t = JSON.stringify(sortKeys(r || {})); let h = 2
 function normStore(v) {
   if (!v || typeof v !== 'object' || v.event !== 'dinkabalen-2026' || !v.results || typeof v.results !== 'object' || Array.isArray(v.results)) return null;
   if (v.version !== undefined && v.version !== 1 && v.version !== 2) return null;
+  if (v.rosterOverrides !== undefined && (!v.rosterOverrides || typeof v.rosterOverrides !== "object" || Array.isArray(v.rosterOverrides))) return null;
   return { version: STORE_VERSION, event: v.event, revision: Number.isInteger(v.revision) && v.revision >= 0 ? v.revision : 0, savedAt: v.savedAt || null, publishedAt: v.publishedAt || null,
-    publication: v.publication && Number.isInteger(v.publication.revision) ? v.publication : null, results: v.results, history: Array.isArray(v.history) ? v.history : [] };
+    publication: v.publication && Number.isInteger(v.publication.revision) ? v.publication : null, results: v.results, rosterOverrides: v.rosterOverrides && typeof v.rosterOverrides === 'object' && !Array.isArray(v.rosterOverrides) ? v.rosterOverrides : {}, history: Array.isArray(v.history) ? v.history : [] };
 }
 const STORE_RISK = {
   recovered: 'The last save on this device could not be read, so the previous good copy was loaded. Check the most recent result and enter it again if it is missing. Publishing stays blocked until you save once.',
@@ -947,6 +995,7 @@ const LOCAL = (() => {
   STORE_STATE = 'corrupt'; return null;
 })();
 if (STORE_RISK[STORE_STATE]) notes.push(STORE_RISK[STORE_STATE]);
+if (!demo) roster = { ...ROSTER, ...(OPERATOR_ENABLED ? ((LOCAL && LOCAL.rosterOverrides) || {}) : PUBLISHED_ROSTER_OVERRIDES) };
 const results = demo ? DEMO.results : LOCAL ? LOCAL.results : RESULTS;
 const publishedAt = demo ? null : LOCAL ? LOCAL.publishedAt : PUBLISHED_AT;
 
@@ -1443,7 +1492,7 @@ function readDisk() {
 }
 function storeNow() {
   const v = readDisk().v || LOCAL;
-  return v ? clone(v) : { version: STORE_VERSION, event: 'dinkabalen-2026', revision: 0, savedAt: null, publishedAt: PUBLISHED_AT, publication: null, results: clone(RESULTS), history: [] };
+  return v ? clone(v) : { version: STORE_VERSION, event: 'dinkabalen-2026', revision: 0, savedAt: null, publishedAt: PUBLISHED_AT, publication: null, results: clone(RESULTS), rosterOverrides: {}, history: [] };
 }
 function opFail(msg, reload) { alert(msg); if (reload) location.reload(); return false; }
 function saveStore(st) {
@@ -1475,12 +1524,19 @@ function validateStore(obj) {
     if (r.teams !== undefined && !(Array.isArray(r.teams) && r.teams.length === 2 && r.teams[0] !== r.teams[1] && r.teams.every(c => TEAM[c] && TEAM[c].cat === m.cat))) errs.push(`${id}: teams must be two different ${m.cat} teams.`);
     if (r.decision !== undefined && !(r.decision && typeof r.decision.note === 'string')) errs.push(`${id}: committee decision is malformed.`);
   }
+  if (obj.rosterOverrides !== undefined) {
+    if (!obj.rosterOverrides || typeof obj.rosterOverrides !== 'object' || Array.isArray(obj.rosterOverrides)) errs.push('Roster overrides must be a team-code map.');
+    else for (const [code,r] of Object.entries(obj.rosterOverrides)) {
+      if (!TEAM[code]) { errs.push(`Unknown roster slot ${code}.`); continue; }
+      if (!r || !Array.isArray(r.players) || r.players.length !== 2 || r.players.some(x=>typeof x!=='string'||x.length>80||/[\x00-\x1f\x7f<>]/.test(x)) || (!!r.players[0] !== !!r.players[1])) errs.push(`${code}: expected two complete player names or two blank fields.`);
+    }
+  }
   return errs;
 }
 function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
 const fileStamp = () => manilaIso().slice(0, 16).replace(/[:T-]/g, '');
 function downloadBackup(st, tag = '') {
-  const b = { ...clone(st), exportedAt: manilaIso(), hash: hashResults(st.results) };
+  const b = { ...clone(st), exportedAt: manilaIso(), hash: hashResults(st.results), rosterHash: hashResults(st.rosterOverrides || {}) };
   download(`dinkabalen-2026-backup-r${st.revision}${tag ? '-' + tag : ''}-${fileStamp()}.json`, JSON.stringify(b, null, 2), 'application/json');
 }
 const mergeHist = (a, b) => { const seen = new Set(), out = []; [...(a || []), ...(b || [])].forEach(h => { const k = JSON.stringify(h); if (!seen.has(k)) { seen.add(k); out.push(h); } }); return out.sort((x, y) => String(x.at).localeCompare(String(y.at))); };
@@ -1489,7 +1545,7 @@ function downstreamOf(m) {
   const rs = m.stage === 'preliminary' ? ['SF1', 'SF2', 'BRONZE', 'CHAMPIONSHIP'] : m.stage === 'semifinal' ? ['BRONZE', 'CHAMPIONSHIP'] : [];
   return rs.map(r => MATCH[`${m.cat}-${r}`]).filter(x => x && results[x.id] && (results[x.id].teams || (results[x.id].status || 'scheduled') !== 'scheduled'));
 }
-const publishBlockers = () => [...CHECKS.filter(c => !c.pass).map(c => `Schedule check failed: ${c.name}`), ...notes];
+const publishBlockers = () => [...CHECKS.filter(c => !c.pass).map(c => `Schedule check failed: ${c.name}`), ...notes, ...validateStore(storeNow())];
 
 /* ---- single writer: one console tab saves; the others are read-only ---- */
 const TAB_ID = Math.random().toString(36).slice(2, 10), LOCK_KEY = STORE_KEY + ':writer', LOCK_MS = 8000;
@@ -1528,6 +1584,7 @@ function portalWithResults(st, rev, at) {
   const swap = (re, to, what) => { const n = (src.match(re) || []).length; if (n !== 1) throw new Error(`found ${n} ${what} declarations in the portal source, expected exactly 1`); src = src.replace(re, () => to); };
   const json = v => JSON.stringify(v, null, 2).replace(/</g, '\\u003c');
   swap(new RegExp(C('RESULTS') + '\\{[\\s\\S]*?\\n\\};', 'g'), C('RESULTS') + json(st.results) + ';', 'RESULTS');
+  swap(new RegExp(C('PUBLISHED_ROSTER_OVERRIDES') + '[^;\n]*;', 'g'), C('PUBLISHED_ROSTER_OVERRIDES') + JSON.stringify(st.rosterOverrides || {}) + ';', 'PUBLISHED_ROSTER_OVERRIDES');
   swap(new RegExp(C('PUBLISHED_AT') + '[^;\\n]*;', 'g'), C('PUBLISHED_AT') + JSON.stringify(at) + ';', 'PUBLISHED_AT');
   swap(new RegExp(C('PUBLISH_REVISION') + '[^;\\n]*;', 'g'), C('PUBLISH_REVISION') + rev + ';', 'PUBLISH_REVISION');
   swap(new RegExp(C('OPERATOR_ENABLED') + 'true;', 'g'), C('OPERATOR_ENABLED') + 'false;', 'OPERATOR_ENABLED');
@@ -1544,7 +1601,7 @@ async function verifyArtifact(html, st, rev, at) {
   fr.srcdoc = html; document.body.append(fr);
   await loaded;
   let got = null, err = '';
-  try { got = JSON.parse(fr.contentWindow.eval('JSON.stringify({ op: OPERATOR_ENABLED, demo: ALLOW_DEMO, rev: PUBLISH_REVISION, at: PUBLISHED_AT, results: RESULTS, notes: notes, failed: CHECKS.filter(c => !c.pass).length, view: engineView() })')); }
+  try { got = JSON.parse(fr.contentWindow.eval('JSON.stringify({ op: OPERATOR_ENABLED, demo: ALLOW_DEMO, rev: PUBLISH_REVISION, at: PUBLISHED_AT, results: RESULTS, roster: roster, rosterOverrides: PUBLISHED_ROSTER_OVERRIDES, notes: notes, failed: CHECKS.filter(c => !c.pass).length, view: engineView() })')); }
   catch (e) { err = e && e.message; }
   fr.remove();
   if (!got) return [`the generated portal could not be opened for checking (${err || 'no response'})`];
@@ -1553,6 +1610,8 @@ async function verifyArtifact(html, st, rev, at) {
   if (got.demo !== false) errs.push('sample-data mode is still enabled in the generated file');
   if (got.rev !== rev || got.at !== at) errs.push('the publication number or time did not carry into the generated file');
   if (!sameData(got.results, st.results)) errs.push('the results inside the generated file differ from this console');
+  if (!sameData(got.rosterOverrides, st.rosterOverrides || {})) errs.push('the published roster overrides differ from this console');
+  if (!sameData(got.roster, roster)) errs.push('the player names differ between the generated file and this console');
   got.notes.forEach(n => errs.push('generated file: ' + n));
   if (got.failed) errs.push(`generated file: ${got.failed} schedule checks failed`);
   got.view.m.forEach((row, i) => { if (!sameData(row, mine.m[i])) errs.push(`${row[0]}: generated file shows ${row[1]} ${row[4] ?? ''}–${row[5] ?? ''}, console shows ${mine.m[i][1]} ${mine.m[i][4] ?? ''}–${mine.m[i][5] ?? ''}`); });
@@ -1590,15 +1649,18 @@ async function readImport(file) {
   const errs = validateStore(inc);
   if (errs.length) return opFail(`"${file.name}" was refused because it contains invalid results:\n• ${errs.slice(0, 10).join('\n• ')}`);
   if (obj.hash && obj.hash !== hashResults(inc.results)) return opFail(`"${file.name}" looks damaged: its checksum does not match its contents. Nothing was changed.`);
+  if (obj.rosterHash && obj.rosterHash !== hashResults(inc.rosterOverrides || {})) return opFail('Backup roster checksum mismatch. Nothing was imported.');
+  if (Object.keys(inc.rosterOverrides || {}).length && !obj.rosterHash) return opFail('The backup contains roster changes without a roster checksum; import refused.');
   pendingImport = { inc, cur: storeNow(), name: file.name, exportedAt: obj.exportedAt || null };
   render(true);
 }
-const importKind = ({ inc, cur }) => (hashResults(inc.results) === hashResults(cur.results) ? 'same' : inc.revision > cur.revision ? 'newer' : inc.revision === cur.revision ? 'conflict' : 'older');
+const importKind = ({ inc, cur }) => (sameData(inc.results,cur.results) && sameData(inc.rosterOverrides || {},cur.rosterOverrides || {}) ? 'same' : inc.revision > cur.revision ? 'newer' : inc.revision === cur.revision ? 'conflict' : 'older');
 function importPanel() {
   const { inc, cur, name, exportedAt } = pendingImport, kind = importKind(pendingImport);
   const ids = [...new Set([...Object.keys(cur.results), ...Object.keys(inc.results)])].filter(id => !sameData(cur.results[id], inc.results[id]))
     .sort((a, b) => (MATCH[a] && MATCH[b] ? byTime(MATCH[a], MATCH[b]) : 0));
-  const head = { same: 'This backup contains exactly the results already on this device. Nothing to import.',
+  const rosterChanges = [...new Set([...Object.keys(cur.rosterOverrides || {}),...Object.keys(inc.rosterOverrides || {})])].filter(code=>!sameData((cur.rosterOverrides || {})[code],(inc.rosterOverrides || {})[code]));
+  const head = { same: 'This backup contains exactly the data already on this device. Nothing to import.',
     newer: `This backup is newer than this device: revision ${inc.revision} against ${cur.revision}.`,
     older: `This backup is OLDER than this device: revision ${inc.revision} against ${cur.revision}. Importing it would undo newer results, so a normal import is not allowed.`,
     conflict: `This backup has the SAME revision as this device (${inc.revision}) but different results. It was probably recorded on another device. A normal import is not allowed.` }[kind];
@@ -1606,6 +1668,7 @@ function importPanel() {
   return `<section class="op-review" aria-label="Backup review"><h2>Review backup: ${esc(name)}</h2>
     <p>${esc(head)}</p>
     <p class="muted">On this device: revision ${cur.revision}, saved ${esc(stamp(cur.savedAt))}, ${Object.keys(cur.results).length} records. In the backup: revision ${inc.revision}, saved ${esc(stamp(inc.savedAt))}${exportedAt ? ', exported ' + esc(stamp(exportedAt)) : ''}, ${Object.keys(inc.results).length} records.</p>
+    ${rosterChanges.length ? `<p><b>${rosterChanges.length} roster slot(s) differ</b>: ${rosterChanges.map(esc).join(", ")}. These player registrations will be replaced if you proceed.</p>` : ""}
     ${ids.length ? `<p><b>${ids.length} ${ids.length === 1 ? 'match differs' : 'matches differ'}</b> (what would be replaced):</p><div class="tw"><table><thead><tr><th>Match</th><th>On this device now</th><th>In the backup</th></tr></thead><tbody>${ids.map(id => `<tr><td>${esc(id)}</td><td>${esc(descr(cur.results[id]))}</td><td>${esc(descr(inc.results[id]))}</td></tr>`).join('')}</tbody></table></div>` : ''}
     ${kind === 'newer' ? '<div class="op-rbox"><button class="btn btn-lime" type="button" id="op-apply">Back up current results, then import</button><button class="btn" type="button" id="op-cancel">Cancel</button></div>'
       : kind === 'same' ? '<div class="op-rbox"><button class="btn" type="button" id="op-cancel">Close</button></div>'
@@ -1829,6 +1892,117 @@ function bindControl() {
 }
 /* DINKABALEN_ADMIN_UI_END */
 
+/* DINKABALEN_REGISTRATION_UI_START — fixed-slot roster administration. */
+function registrationIsPlaceholder(code, pair) {
+  return /^HI-[1-6]$/.test(code) &&
+    Array.isArray(pair) && pair.length === 2 &&
+    pair[0] === `HI Player ${code.split('-')[1]}A` && pair[1] === `HI Player ${code.split('-')[1]}B`;
+}
+function registrationPair(code) {
+  const v = roster[code];
+  const p = v && Array.isArray(v.players) ? v.players : [];
+  return registrationIsPlaceholder(code, p) ? ['', ''] : [String(p[0] || ''), String(p[1] || '')];
+}
+function registrationCategory(code) {
+  const t = TEAM[code];
+  return t ? CAT[t.cat].name + (t.group === 'HI' ? '' : ' · ' + t.group.slice(0,2).toUpperCase().replace('D', 'Division ')) : '';
+}
+function registrationPlayed(code) {
+  return MATCHES.some(m => (m.a === code || m.b === code) &&
+     ((results[m.id] && (results[m.id].status === 'live' || results[m.id].status === 'completed' || results[m.id].score)) ||
+      (LOCAL && LOCAL.history.some(h => h.id === m.id && ((h.to && (h.to.status === 'live' || h.to.status === 'completed' || h.to.score)) || (h.from && (h.from.status === 'live' || h.from.status === 'completed' || h.from.score)))))));
+}
+function registrationView() {
+  const filled = TEAMS.filter(t => registrationPair(t.code).every(Boolean)).length;
+  const missing = TEAMS.filter(t => !registrationPair(t.code).every(Boolean)).length;
+  const readonly = !IS_WRITER || STORE_STATE === 'blocked' || STORE_STATE === 'corrupt' || demo;
+  return `<section class="reg-wrap">
+    <div class="reg-intro"><div><span class="reg-eyebrow">PLAYER OPERATIONS · FIXED TOURNAMENT SLOTS</span><h1>Players & Registration<span>.</span></h1><p>Manage pairs without changing official match IDs, courts or times. Changes stay on this laptop until a verified player publication.</p></div>
+    <div class="reg-stats"><div><strong>${filled}</strong><span>Named pairs</span></div><div><strong>${missing}</strong><span>Unconfirmed slots</span></div><div><strong>${TEAMS.length}</strong><span>Fixed slots</span></div></div></div>
+    <div class="reg-advisory" role="status">Division/category changes require a reviewed transfer or swap between existing slots. Match fixtures never move. Transfers are blocked if either slot has started playing.</div>
+    ${readonly ? `<div class="reg-advisory reg-error" role="alert">This page is read-only. Only the active operator tab can save roster changes. Visit Matches to take over safely.</div>` : ''}
+    <div class="reg-controls"><label for="reg-search">Find a pair or player</label><input id="reg-search" type="search" placeholder="Search player name or slot code" autocomplete="off"><label for="reg-filter">Category</label><select id="reg-filter"><option value="all">All categories</option>${CATEGORIES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><span class="reg-count" id="reg-count">${TEAMS.length} slots</span></div>
+    <div id="reg-grid" class="reg-grid">${registrationList('','all')}</div>
+    <dialog id="reg-dialog" class="reg-dialog" aria-label="Player registration"><div id="reg-dialog-body"></div></dialog>
+    <div class="reg-foot">Pair names are stored in the same local results log and exported JSON backups. Unconfirmed HI teams remain visible by code; no fictitious names are published.</div>
+  </section>`;
+}
+function registrationList(q,cat) {
+  const term = norm(q.trim());
+  const found = TEAMS.filter(t => (cat === 'all' || cat === t.cat) && (!term || norm(t.code + ' ' + registrationPair(t.code).join(' ') + ' ' + registrationCategory(t.code)).includes(term)));
+  return found.length ? found.map(t=>{
+    const pair=registrationPair(t.code);const filled=pair.every(Boolean);
+    return `<article class="reg-slot"><div class="reg-slot-head"><span class="reg-code">${esc(t.code)}</span><span class="reg-chip ${filled?'reg-confirmed':'reg-unconfirmed'}">${filled?'Named pair':'Names needed'}</span></div>
+      <small>${esc(registrationCategory(t.code))}</small><div class="reg-player">${esc(pair[0] || 'Player 1 — not entered')}</div><div class="reg-player">${esc(pair[1] || 'Player 2 — not entered')}</div>
+      <button type="button" class="reg-edit" data-reg-code="${t.code}">Manage pair</button></article>`;
+  }).join('') : '<p class="reg-empty">No matching team slots.</p>';
+}
+function registrationMarkup(code) {
+  const pair=registrationPair(code),played=registrationPlayed(code);
+  const choices=TEAMS.filter(t => t.code!==code).map(t=>`<option value="${t.code}">${esc(t.code)} — ${esc(registrationPair(t.code).filter(Boolean).join(' & ') || 'Names needed')}</option>`).join('');
+  const dis=(!IS_WRITER||['blocked','corrupt'].includes(STORE_STATE))?' disabled':'';
+  return `<div class="reg-dialog-head"><div><small>ROSTER · ${esc(registrationCategory(code))}</small><h2>${esc(code)}</h2></div><button type="button" class="reg-close" id="reg-close">Close</button></div>
+    <form id="reg-form" data-code="${code}"><h3>Register or correct players</h3><div class="reg-fields"><label>Player 1<input name="p1" maxlength="80" value="${esc(pair[0])}" autocomplete="off" placeholder="Full player name"></label><label>Player 2<input name="p2" maxlength="80" value="${esc(pair[1])}" autocomplete="off" placeholder="Full player name"></label></div>
+      <label>Change reason<input name="reason" maxlength="200" placeholder="e.g. Confirm HI team, correct spelling, authorized substitute" autocomplete="off"></label>
+      ${played ? '<p class="reg-warning">This pair has match activity. Player identity changes are locked for tournament integrity; only spelling corrections may be made with a recorded reason.</p>' : ''}
+      <button class="reg-primary" type="submit"${dis}>Save player names</button></form>
+    <section class="reg-transfer"><h3>Change category or division</h3><p>Move this pair to a different fixed slot. If the destination has registered players, the pairs are swapped. Court/time assignments and match IDs never change.</p>
+      <label>Destination slot<select id="reg-destination"><option value="">Select destination</option>${choices}</select></label>
+      <label>Committee authorization / reason<input id="reg-transfer-reason" maxlength="200" placeholder="Required before transferring"></label>
+      <button type="button" id="reg-transfer"${dis}>Review transfer / swap</button>
+      <p class="reg-warning">Transfers are refused if either pair has live or completed match history.</p></section>`;
+}
+function registrationSave(form) {
+  const code=form.dataset.code;
+  if(!TEAM[code] || !IS_WRITER || STORE_STATE==='blocked' || STORE_STATE==='corrupt') return opFail('This roster is read-only or the team code is invalid.');
+  const p=[form.elements.p1.value.trim(),form.elements.p2.value.trim()];
+  if(p.some(v=>v && (!/^[^\x00-\x1f\x7f<>]{1,80}$/.test(v)))) return opFail('Enter valid player names (1–80 characters, no markup or control characters).');
+  if(!!p[0] !== !!p[1]) return opFail('Enter both player names, or leave both blank for an unconfirmed pair.');
+  if(p[0] && norm(p[0])===norm(p[1])) return opFail('Both partner names are identical. Check the roster before saving.');
+  const duplicates=TEAMS.filter(t=>t.code!==code&&p.every(Boolean)&&sameData(registrationPair(t.code).map(norm),p.map(norm)));
+  if(duplicates.length) return opFail(`This pair is already assigned to ${duplicates.map(t=>t.code).join(', ')}.`);
+  const prev=registrationPair(code);
+  if(sameData(prev,p)) return opFail('No player names changed.');
+  const reason=form.elements.reason.value.trim();
+  if(!reason) return opFail('Please enter a reason for the registration change.');
+  if(registrationPlayed(code) && !confirm(`This slot has match history. Confirm that this is ONLY a spelling correction for the same two people, NOT a substitution.\n\n${code}: ${prev.join(' & ')} → ${p.join(' & ')}\nReason: ${reason}`)) return;
+  if(!confirm(`${code}: change players\n${prev.join(' & ') || '(unconfirmed)'}\n→ ${p.join(' & ') || '(unconfirmed)'}\n\nReason: ${reason}\n\nSave locally and record audit history?`)) return;
+  const st=storeNow(); st.rosterOverrides ||= {};
+  st.rosterOverrides[code]={players:p};
+  st.history.push({at:manilaIso(),rev:null,kind:'roster',id:code,from:{players:prev},to:{players:p},reason});
+  if(saveStore(st)){flash(`Saved ${code} roster · revision ${st.revision}`);location.reload();}
+}
+function registrationTransfer(code,target,reason){
+  if(!TEAM[code]||!TEAM[target]||code===target||!IS_WRITER) return opFail('Select two different valid team slots from the active operator tab.');
+  if(registrationPlayed(code)||registrationPlayed(target)) return opFail('Transfer blocked: one or both pairs have live, final, or historical match activity. Contact the tournament committee for a separate audited correction.');
+  const src=registrationPair(code),dst=registrationPair(target);
+  if(!src.every(Boolean)) return opFail('Register both players in the source slot before transferring.');
+  if(!reason) return opFail('Enter the committee authorization or transfer reason.');
+  const fixtures=t=>MATCHES.filter(m=>m.stage==='preliminary'&&(m.a===t||m.b===t));
+  const notice=`TRANSFER / SWAP REVIEW\n\n${code} (${registrationCategory(code)})\n  ${src.join(' & ')}\n\n${target} (${registrationCategory(target)})\n  ${dst.every(Boolean)?dst.join(' & '):'(unconfirmed slot)'}\n\n${fixtures(code).length} fixtures belong to ${code}; ${fixtures(target).length} to ${target}. Fixtures stay assigned to their codes.\n\nReason: ${reason}\n\nApprove this ${dst.every(Boolean)?'SWAP':'TRANSFER'} of registered players?`;
+  if(!confirm(notice)) return;
+  const st=storeNow(); st.rosterOverrides ||= {};
+  st.rosterOverrides[code]={players:dst}; st.rosterOverrides[target]={players:src};
+  st.history.push({at:manilaIso(),rev:null,kind:'roster-transfer',id:code,from:{code,players:src,target,playersTarget:dst},to:{code,players:dst,target,playersTarget:src},reason});
+  if(saveStore(st)){flash(`Transferred ${code} ↔ ${target} · revision ${st.revision}`);location.reload();}
+}
+function bindRegistration(){
+  const app=$('#app'),q=app.querySelector('#reg-search'),cat=app.querySelector('#reg-filter'),grid=app.querySelector('#reg-grid'),dialog=app.querySelector('#reg-dialog');
+  if(!dialog) return;
+  const list=()=>{grid.innerHTML=registrationList(q.value,cat.value);app.querySelector('#reg-count').textContent=grid.querySelectorAll('.reg-slot').length+' slots';};
+  q.addEventListener('input',list);cat.addEventListener('change',list);
+  grid.addEventListener('click',e=>{
+    const button=e.target.closest('[data-reg-code]');if(!button)return;
+    const code=button.dataset.regCode;
+    dialog.querySelector('#reg-dialog-body').innerHTML=registrationMarkup(code);
+    dialog.querySelector('#reg-close').addEventListener('click',()=>dialog.close());
+    dialog.querySelector('#reg-form').addEventListener('submit',e=>{e.preventDefault();registrationSave(e.currentTarget)});
+    dialog.querySelector('#reg-transfer').addEventListener('click',()=>registrationTransfer(code,dialog.querySelector('#reg-destination').value,dialog.querySelector('#reg-transfer-reason').value.trim()));
+    dialog.showModal();
+  });
+}
+/* DINKABALEN_REGISTRATION_UI_END */
+
 /* ---------- shell ---------- */
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
@@ -1874,8 +2048,9 @@ FIT.addEventListener('change', () => { if (document.body.dataset.tab === 'live')
 if (document.fonts) document.fonts.ready.then(() => fitLive()); // re-fit once the embedded display font has loaded
 addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitLive, 120); });
 ICON.control = ICON.live; ICON.operator = ICON.matches;
-const TABS = [['control', 'Courts'], ['operator', 'Matches'], ['standings', 'Standings'], ['live', 'Venue display']];
-const VIEWS = { home: homeView, my: myView, live: liveView, teams: teamsView, matches: matchesView, standings: standingsView, operator: operatorView, control: controlView };
+ICON.registration=ICON.teams;
+const TABS = [['control', 'Courts'], ['registration', 'Players'], ['operator', 'Matches'], ['standings', 'Standings'], ['live', 'Venue display']];
+const VIEWS = { home: homeView, my: myView, live: liveView, teams: teamsView, matches: matchesView, standings: standingsView, operator: operatorView, control: controlView, registration: registrationView };
 const LISTS = { teams: clubList, my: clubList, matches: matchesList };
 
 function render(keepScroll) {
@@ -1888,7 +2063,7 @@ function render(keepScroll) {
   const ph = phase(), band = $('#band');
   band.hidden = tab === 'home'; // home has its own hero and status row
   band.innerHTML = `<div class="band-in"><div class="band-box"><b>Tournament</b><span>${esc(ph.label)} · ${esc(ph.sub)}</span><small>${esc(freshness())}</small></div></div>`;
-  if ((tab === 'operator' || tab === 'control') && !demo && OPERATOR_ENABLED) startLock(); else if (lockTimer) stopLock();
+  if ((tab === 'operator' || tab === 'control' || tab === 'registration') && !demo && OPERATOR_ENABLED) startLock(); else if (lockTimer) stopLock();
   const app = $('#app');
   app.innerHTML = notices() + (id === 'team' ? teamView(decodeURIComponent(arg || '')) : VIEWS[tab]());
   app.querySelectorAll('button[data-k]').forEach(b => b.addEventListener('click', () => { state[b.dataset.k] = b.dataset.v; if (b.dataset.k === 'cat') state.group = 'all'; render(true); }));
@@ -1904,6 +2079,7 @@ function render(keepScroll) {
   });
   if (tab === 'operator' && !demo && OPERATOR_ENABLED) bindOperator();
   if (tab === 'control' && !demo && OPERATOR_ENABLED) bindControl();
+  if (tab === 'registration' && !demo && OPERATOR_ENABLED) bindRegistration();
   clearInterval(liveTimer); clearInterval(clockTimer); liveTimer = clockTimer = null;
   if (tab === 'live' && FIT.matches) {
     fitLive();
