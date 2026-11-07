@@ -20,9 +20,12 @@ test("canonical source has 30 slots, 51 round robin, 16 playoffs and immutable c
  const parts={schemaVersion:m.schemaVersion,eventId:m.eventId,timezone:m.timezone,courts:m.courts,slotMinutes:m.slotMinutes,teamCodes:m.teamCodes,fixtures:m.fixtures};
  assert.equal(createHash("sha256").update(JSON.stringify(parts)).digest("hex"),m.fingerprintSha256);
 });
-test("unstarted tournament accepted; event date can change without changing fixture IDs",()=>{
- const s=blank();assert.deepEqual(validateSnapshot(s,m),[]);
- s.eventDate="2026-12-19";assert.deepEqual(validateSnapshot(s,m),[]);
+test("December 5 is accepted and superseded tournament dates fail closed",()=>{
+ const s=blank();assert.equal(m.eventDate,"2026-12-05");
+ assert.equal(m.startLocalTime,"18:00");
+ assert.deepEqual(validateSnapshot(s,m),[]);
+ s.eventDate="2026-11-07";rejected(s,"Tournament date does not match");
+ s.eventDate="2026-12-19";rejected(s,"Tournament date does not match");
 });
 test("bad date rejected",()=>{const s=blank();s.eventDate="2026-02-30";rejected(s,"Invalid event date");});
 test("wrong fixture, team and event rejected",()=>{
