@@ -2,7 +2,7 @@
 
 Project: `dinkabalen-match-control` (`uiymcsbioevuyyoeirba`) · organization `qourts's Org` · `ap-southeast-1`.
 
-**Status: database foundation only. Not activated as a score source, publisher or website backend.**
+**Status: protected Edge publisher v1 is deployed but not authorized or used. No Admin or Player Portal cloud integration is live.**
 
 ## Intent
 
@@ -27,9 +27,19 @@ See `supabase/schema/publication_only_security_foundation.sql` for the exact alr
 - Private publisher allowlist has no entries; player publications table has **zero** entries.
 - Security advisor reported one **INFO**: private allowlist has RLS enabled and no policy, intentionally denying direct client access. This is expected, not a request to add a permissive policy.
 
+## Additional staged components
+
+- Protected Edge Function `dinkabalen-publish` v1 is deployed with JWT verification, publisher allowlist check and client-side permission denial. No users are allowlisted.
+- `supabase/manifest.json` pins the 30 team codes and 67 fixture IDs independently of the tournament date.
+- `supabase/validate-snapshot.mjs` rejects invalid/missing data and unapproved public fields.
+- `supabase/test-validate-snapshot.mjs` runs in GitHub Actions; local and CI validations passed.
+- Three already-applied migration scripts are retained under `supabase/schema/`.
+- Player Portal's separate `qourts/dinkabalen` draft PR #1 contains a tested read-only transport module, **not yet integrated into the live HTML**.
+- Supabase tables currently contain **zero** published snapshots and **zero** approved publisher memberships.
+
 ## Before any activation
 
-1. Create a distinct authenticated publisher identity and a least-privilege, server-side-only publishing endpoint. Authorize by verified Auth user ID against the private allowlist, not user-editable metadata. Secrets must never be embedded in HTML or GitHub.
+1. Enroll an appropriate Supabase Auth user, verify its identity, and explicitly authorize it in the private publisher allowlist. The secured server endpoint already exists but has **not passed a real authenticated publish test**. Secrets must never be embedded in HTML or GitHub.
 2. Define a canonical snapshot contract and enforce it server-side: event ID, 67 known fixture IDs, 30 slots, 26 schedule validations, valid match states/scores, complete standings/semifinal dependencies, approved roster content, zero critical reviews.
 3. Enforce monotonic publication revisions **atomically** on the server with a per-event lock/transaction and source-state digest. Reject stale, same-revision-different-data, and duplicate submissions; preserve audit evidence. The current table's unique revision alone is **not** a complete concurrency protocol.
 4. Test Auth refusal, anonymous write refusal, role escalation, malformed score/roster, stale export, repeated publish, concurrent publishers, network loss and operator recovery. Test independent browser profiles.
@@ -38,4 +48,4 @@ See `supabase/schema/publication_only_security_foundation.sql` for the exact alr
 
 ## Operational warning
 
-As of this setup, Supabase is **not connected to the Admin or Player Portal**. GitHub Pages publication remains manual. The foundation itself has no impact on the existing local scoring system.
+As of this update, the protected backend endpoint exists but is **not connected to the Admin or Player Portal**. GitHub Pages publication remains manual. Neither application has been changed and no cloud data has been published.
