@@ -41,7 +41,7 @@ export function buildReadOnlyPlayer(source, { scheduleOnly = false } = {}) {
   s = exactly(s, "const demo = ALLOW_DEMO && new URLSearchParams(location.search).has('demo');", 'const demo = false;', 'disable demo');
   s = section(s, '/* Sample data for ?demo only. Never merged with ROSTER or RESULTS. */',
     'for (const k of Object.keys(roster))',
-    'const roster = ROSTER;\nconst results = RESULTS;\nconst publishedAt = PUBLISHED_AT;\n\n', 'remove demo and operator persistence');
+    (s.includes('const PUBLISHED_ROSTER_OVERRIDES = ') ? 'const roster = {...ROSTER, ...PUBLISHED_ROSTER_OVERRIDES};\n' : 'const roster = ROSTER;\n') + 'const results = RESULTS;\nconst publishedAt = PUBLISHED_AT;\n\n', 'remove demo and operator persistence');
   // The six temporary HI names were unverified placeholders in the uploaded master.
   const hi = /^  'HI-[1-6]': \{ players: \['HI Player [1-6]A', 'HI Player [1-6]B'\] \},\s*$/gm;
   const count = [...s.matchAll(hi)].length;
