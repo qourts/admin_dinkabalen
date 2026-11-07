@@ -34,6 +34,29 @@ async def main():
           assert info=={'tab':'registration','slots':30,'checks':26,'fail':0,'matches':67,'revision':0},info
           assert await page.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth') <= 1
           assert not errors,errors
+          if width==1440:
+            # Older v2 snapshots may have no roster and zero recorded results,
+            # but their newer revision and audit history still must import.
+            legacy_page,legacy_errors=await make_page(context)
+            migration=await legacy_page.evaluate("""() => {
+              const inc=normStore({version:2,event:'dinkabalen-2026',revision:2,
+                savedAt:'2026-11-07T11:28:00+08:00',publishedAt:'2026-11-07T11:28:00+08:00',
+                publication:null,results:{},history:[{at:'2026-11-07T11:28:00+08:00',rev:2,kind:'discard',id:null,reason:'Rehearsal reset'}]});
+              const current=storeNow();
+              const newer=importKind({inc,cur:current});
+              const conflict=importKind({inc,cur:{...inc,history:[]}});
+              const valid=validateStore(inc).length===0;
+              pendingImport={inc,cur:current,name:'legacy-v2.json',exportedAt:null};
+              applyImport(false);
+              const saved=JSON.parse(localStorage.getItem(STORE_KEY));
+              return {newer,conflict,valid,revision:saved.revision,roster:saved.rosterOverrides,
+                preserved:saved.history.some(h=>h.kind==='discard'),
+                imported:saved.history.some(h=>h.kind==='import')};
+            }""")
+            assert migration=={'newer':'newer','conflict':'conflict','valid':True,
+                               'revision':3,'roster':{},'preserved':True,'imported':True},migration
+            assert not legacy_errors,legacy_errors
+            await legacy_page.close()
           if width==390:
             await context.close();continue
           await page.locator('[data-reg-code="HI-1"]').click()
