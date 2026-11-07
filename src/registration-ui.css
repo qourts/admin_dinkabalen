@@ -1,0 +1,45 @@
+/* Registration is scoped to private Admin, never shipped in public Player Portal. */
+.reg-wrap{padding:26px max(24px,3vw) 70px;max-width:1720px;margin:auto;color:#0b2039}
+.reg-intro{background:linear-gradient(115deg,#0a1c36,#1a526a);color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.reg-eyebrow{color:#c6fa16;text-transform:uppercase;font-size:11px;font-weight:900;letter-spacing:2px}
+.reg-intro h1{font-family:inherit;font-weight:900;font-size:clamp(27px,3vw,46px);line-height:1.05;margin:12px 0;color:#fff}
+.reg-intro h1 span{color:#c6f719}
+.reg-intro p{font-size:14px;max-width:660px;line-height:1.55;color:#d5e6f5}
+.reg-stats{display:flex;gap:12px;flex-wrap:wrap}
+.reg-stats div{min-width:110px;border:1px solid #ffffff30;border-radius:14px;padding:14px 18px;display:flex;flex-direction:column}
+.reg-stats strong{font-size:30px;font-weight:900;color:#fff}
+.reg-stats span{font-size:11px;color:#cedded}
+.reg-advisory{background:#ecf6e6;color:#2a4f28;border:1px solid #c2e1b2;border-radius:12px;padding:13px 16px;margin:16px 0;font-size:13px}
+.reg-advisory.reg-error{background:#fff3ea;border-color:#f2c9aa;color:#8c3e17}
+.reg-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:20px 0}
+.reg-controls label{font-size:12px;font-weight:700;color:#334b61}
+.reg-controls input,.reg-controls select,.reg-dialog input,.reg-dialog select{min-height:44px;padding:10px 12px;border:1px solid #cbd7e1;border-radius:10px;background:white;color:#102c43;font:inherit;font-size:14px}
+.reg-controls input{min-width:min(320px,80vw)}
+.reg-count{margin-left:auto;color:#536c81;font-size:13px}
+.reg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.reg-slot{background:white;border-radius:16px;border:1px solid #dce5ef;padding:16px;box-shadow:0 10px 20px #0a23350c;min-width:0}
+.reg-slot-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.reg-code{font-size:16px;font-weight:900;color:#0e2a4a}
+.reg-chip{font-size:10px;font-weight:800;border-radius:50px;padding:5px 8px;white-space:nowrap}
+.reg-confirmed{color:#14643f;background:#ddf5ea}.reg-unconfirmed{color:#885d06;background:#fff1c6}
+.reg-slot small{display:block;color:#647a8b;font-size:11px;margin:7px 0 13px}
+.reg-player{font-weight:700;padding:8px 0;border-bottom:1px solid #e9edf2;font-size:14px}
+.reg-edit,.reg-primary,.reg-transfer button,.reg-close{border:0;border-radius:10px;min-height:44px;padding:10px 14px;cursor:pointer;font:inherit;font-weight:800}
+.reg-edit{width:100%;background:#c3f000;color:#14233d;margin-top:14px}
+.reg-edit:hover,.reg-primary:hover{filter:brightness(.96)}
+.reg-dialog{border:0;border-radius:20px;padding:22px;box-shadow:0 30px 90px #0006;width:min(650px,calc(100vw - 24px));max-height:85vh;overflow:auto;color:#172c42}
+.reg-dialog::backdrop{background:#08192ab8;backdrop-filter:blur(3px)}
+.reg-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reg-dialog-head small{font-size:11px;font-weight:900;letter-spacing:1px;color:#487189}
+.reg-dialog-head h2{font-size:24px;margin:4px 0 12px}
+.reg-close{background:#eff4f8}
+.reg-dialog h3{font-size:16px;margin:18px 0 10px}
+.reg-dialog label{display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:12px;font-weight:700}
+.reg-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reg-primary{background:#c3f000;width:100%;margin-top:10px}
+.reg-transfer{margin-top:24px;padding-top:14px;border-top:1px solid #dce5e9}
+.reg-transfer p,.reg-warning,.reg-foot{color:#63768c;font-size:12px;line-height:1.55}
+.reg-transfer button{background:#0d2948;color:white;width:100%;margin-top:7px}
+.reg-warning{color:#97600e;background:#fff6dc;border-radius:9px;padding:10px 12px}
+.reg-foot{padding:18px 0}.reg-empty{color:#586e7c}
+@media(max-width:650px){.reg-wrap{padding:16px 12px 40px}.reg-intro{flex-direction:column;align-items:stretch;padding:24px 20px}.reg-stats div{flex:1;min-width:65px}.reg-fields{grid-template-columns:1fr}.reg-controls{align-items:stretch}.reg-controls label{width:100%}.reg-controls input,.reg-controls select{width:100%}.reg-count{margin-left:0}}

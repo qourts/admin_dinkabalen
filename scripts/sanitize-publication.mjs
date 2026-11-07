@@ -24,6 +24,16 @@ if(prevRev!=='null' && (!/^\d+$/.test(prevRev)||rev<=Number(prevRev))) throw Err
 const resultsJSON=one(candidate,/^const RESULTS = (\{\}|\{\n[\s\S]*?^\});/gm,'RESULTS');
 let results;try{results=JSON.parse(resultsJSON)}catch{throw Error('Candidate RESULTS is not valid JSON')}
 if(!results||typeof results!=='object'||Array.isArray(results))throw Error('Invalid results object');
+const rosterJSON=one(candidate,/^const PUBLISHED_ROSTER_OVERRIDES = (.*);$/gm,'PUBLISHED_ROSTER_OVERRIDES');
+let rosterOverrides;try{rosterOverrides=JSON.parse(rosterJSON)}catch{throw Error('Candidate roster overrides are invalid JSON')}
+if(!rosterOverrides||typeof rosterOverrides!=='object'||Array.isArray(rosterOverrides)) throw Error('Invalid roster map');
+const teamCodes=new Set(['HI-1','HI-2','HI-3','HI-4','HI-5','HI-6']);
+for(const g of ['D1-LA','D2-LA','D1-LB','D2-LB','D1-NA','D2-NA'])for(let n=1;n<=4;n++)teamCodes.add(g+'-'+n);
+for(const [code,r] of Object.entries(rosterOverrides)){
+ if(!teamCodes.has(code)) throw Error('Unknown roster slot '+code);
+ if(!r||!Array.isArray(r.players)||r.players.length!==2||r.players.some(v=>typeof v!=='string'||v.length>80||/[\x00-\x1f\x7f<>]/.test(v))||(!r.players[0]!==!r.players[1]))throw Error('Malformed roster slot '+code);
+}
+
 const schedule=one(base,/^const SCHEDULE = (\[[\s\S]*?^\]);/gm,'SCHEDULE');
 const allowed=new Set([...schedule.matchAll(/'([^'\n]+)'/g)].map(m=>m[1]).filter(id=>id.includes(' v ')||/^[A-Z]+-(SF1|SF2|BRONZE|CHAMPIONSHIP)$/.test(id)));
 for(const [matchId,r] of Object.entries(results)){
@@ -37,6 +47,7 @@ function swap(needle,replace,label){const n=source.split(needle).length-1;if(n!=
 swap('const RESULTS = {\n};','const RESULTS = '+JSON.stringify(results,null,2)+';','RESULTS');
 swap('const PUBLISHED_AT = null;','const PUBLISHED_AT = '+JSON.stringify(at)+';','PUBLISHED_AT');
 swap('const PUBLISH_REVISION = null;','const PUBLISH_REVISION = '+rev+';','PUBLISH_REVISION');
+swap('const PUBLISHED_AT = '+JSON.stringify(at)+';', 'const PUBLISHED_ROSTER_OVERRIDES = '+JSON.stringify(rosterOverrides)+';\nconst PUBLISHED_AT = '+JSON.stringify(at)+';', 'PUBLISHED_ROSTER_OVERRIDES');
 swap('const OPERATOR_ENABLED = true;','const OPERATOR_ENABLED = false;','OPERATOR_ENABLED');
 swap('const ALLOW_DEMO = true;','const ALLOW_DEMO = false;','ALLOW_DEMO');
 const output=buildReadOnlyPlayer(source);
