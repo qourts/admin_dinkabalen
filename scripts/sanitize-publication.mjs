@@ -17,14 +17,15 @@ expected('OPERATOR_ENABLED','false');expected('ALLOW_DEMO','false');
 const revString=value(candidate,'PUBLISH_REVISION'), atString=value(candidate,'PUBLISHED_AT');
 if(!/^\d+$/.test(revString) || +revString<1) throw Error('Candidate lacks an official export revision');
 let at;try{at=JSON.parse(atString)}catch{throw Error('Malformed published-at timestamp')}
-if(typeof at!=='string'||!/^2026-11-07T\d\d:\d\d:\d\d\+08:00$/.test(at)||isNaN(new Date(at)))throw Error('Candidate contains a malformed event-day timestamp');
+if(typeof at!=='string'||!/^2026-11-(07|08)T\d\d:\d\d:\d\d\+08:00$/.test(at)||isNaN(new Date(at)))throw Error('Candidate contains a malformed event-day timestamp');
 const rev=Number(revString);
 const prevRev=value(previous,'PUBLISH_REVISION');
 if(prevRev!=='null' && (!/^\d+$/.test(prevRev)||rev<=Number(prevRev))) throw Error(`Stale/reused update #${rev}; public portal is already at #${prevRev}`);
 const resultsJSON=one(candidate,/^const RESULTS = (\{[\s\S]*?^\});/gm,'RESULTS');
 let results;try{results=JSON.parse(resultsJSON)}catch{throw Error('Candidate RESULTS is not valid JSON')}
 if(!results||typeof results!=='object'||Array.isArray(results))throw Error('Invalid results object');
-const allowed=new Set([...base.matchAll(/'([^'\n]+)'/g)].map(m=>m[1]));
+const schedule=one(base,/^const SCHEDULE = (\[[\s\S]*?^\]);/gm,'SCHEDULE');
+const allowed=new Set([...schedule.matchAll(/'([^'\n]+)'/g)].map(m=>m[1]).filter(id=>id.includes(' v ')||/^[A-Z]+-(SF1|SF2|BRONZE|CHAMPIONSHIP)$/.test(id)));
 for(const [matchId,r] of Object.entries(results)){
  if(!allowed.has(matchId))throw Error(`Unknown match ID ${matchId}`);
  if(!r||typeof r!=='object'||!['scheduled','live','completed'].includes(r.status))throw Error(`Invalid status in ${matchId}`);
