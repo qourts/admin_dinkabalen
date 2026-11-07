@@ -28,7 +28,12 @@ swap("<title>Dinkabalen 2026 Â· Player Portal</title>","<title>Dinkabalen 2026 Â
 swap('Publish update #${rev} of the player portal?', 'Prepare verified player export #${rev}?','export confirmation');
 swap('Published update #${rev} (results revision ${LOADED_REV}). Dinkabalen-Portal.html was checked and downloaded. Upload or share that file to update players.',
   'Prepared export #${rev} (results revision ${LOADED_REV}). The file is NOT deployed. Sanitize it with the private release script, then commit the verified read-only output to the Player repository.','export notice');
+swap('const label = code => rosterText(code) || code;',
+  "const label = code => /^HI-[1-6]$/.test(code) && rosterText(code).startsWith('HI Player ') ? code : (rosterText(code) || code);",'hide unconfirmed HI placeholders in Admin presentation');
 swap('Publish player portal</button>', 'Prepare verified export</button>','operator export button');
 swap('Last published</dt>', 'Last prepared export</dt>','stats label');
+swap('<span>This page does not update by itself. Reload for the latest published results.</span>',
+  '<span>Results are local to this device. Back up regularly; player updates require separate GitHub deployment.</span>', 'Admin footer');
+
 writeFileSync(output,s,'utf8');
 console.log(`Admin built: ${output} (${Buffer.byteLength(s)} bytes)`);
