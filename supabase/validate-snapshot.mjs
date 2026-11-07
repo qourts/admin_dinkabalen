@@ -28,6 +28,7 @@ export function validateSnapshot(s, manifest) {
   if (s.scheduleFingerprint !== manifest.fingerprintSha256) fail("Schedule fingerprint mismatch.");
   const date = typeof s.eventDate === "string" ? s.eventDate : "";
   if (!/^\d{4}-\d\d-\d\d$/.test(date) || Number.isNaN(Date.parse(date + "T12:00:00Z")) || new Date(date + "T12:00:00Z").toISOString().slice(0,10) !== date) fail("Invalid event date.");
+  if (s.eventDate !== manifest.eventDate) fail("Tournament date does not match approved configuration.");
   if (s.timeZone !== manifest.timezone) fail("Timezone mismatch.");
   if (!Number.isSafeInteger(s.sourceRevision) || s.sourceRevision < 0) fail("Invalid source revision.");
   if (!/^[a-f0-9-]{20,80}$/i.test(String(s.sourceInstanceId || ""))) fail("Missing source instance ID.");
