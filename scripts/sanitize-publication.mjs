@@ -21,7 +21,7 @@ if(typeof at!=='string'||!/^2026-11-(07|08)T\d\d:\d\d:\d\d\+08:00$/.test(at)||is
 const rev=Number(revString);
 const prevRev=value(previous,'PUBLISH_REVISION');
 if(prevRev!=='null' && (!/^\d+$/.test(prevRev)||rev<=Number(prevRev))) throw Error(`Stale/reused update #${rev}; public portal is already at #${prevRev}`);
-const resultsJSON=one(candidate,/^const RESULTS = (\{[\s\S]*?^\});/gm,'RESULTS');
+const resultsJSON=one(candidate,/^const RESULTS = (\{\}|\{\n[\s\S]*?^\});/gm,'RESULTS');
 let results;try{results=JSON.parse(resultsJSON)}catch{throw Error('Candidate RESULTS is not valid JSON')}
 if(!results||typeof results!=='object'||Array.isArray(results))throw Error('Invalid results object');
 const schedule=one(base,/^const SCHEDULE = (\[[\s\S]*?^\]);/gm,'SCHEDULE');
