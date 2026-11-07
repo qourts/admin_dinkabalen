@@ -794,5 +794,8 @@
       "teams": null
     }
   ],
-  "fingerprintSha256": "e02180e7729174c56f8ac23f09b0aa1d5e397916a884b7876083f2f05ff35098"
+  "fingerprintSha256": "e02180e7729174c56f8ac23f09b0aa1d5e397916a884b7876083f2f05ff35098",
+  "eventDate": "2026-12-05",
+  "startLocalTime": "18:00",
+  "venue": "Pickle Cave, Mabalacat, Pampanga"
 }
