@@ -4,6 +4,14 @@ Project: `dinkabalen-match-control` (`uiymcsbioevuyyoeirba`) · organization `qo
 
 **Status: protected Edge publisher v1 is deployed but not authorized or used. No Admin or Player Portal cloud integration is live.**
 
+## Approved date and immutable fixture identity
+
+- **Event date:** Saturday, December 5, 2026 (`2026-12-05`), Asia/Manila. Previous November 7 event date is superseded.
+- **Operational schedule assumptions:** first serve 6:00 PM; Pickle Cave, Mabalacat; five courts; 67 existing matches.
+- The fixture SHA-256 is tied to team slots, match identities and relative court times, **not the calendar date**. It remains stable when only the event date changes.
+- The server validator **rejects** snapshots with a different event date. The published public reader likewise checks the expected date. A fresh, explicitly approved configuration update is required for any future reschedule.
+- Protected `dinkabalen-publish` Edge Function **v2** was deployed with this configuration; zero users are allowlisted and zero snapshots have been published.
+
 ## Intent
 
 - Match Control Admin remains the sole **offline-first source of editable results** on the designated operator device until a separate release is approved.
