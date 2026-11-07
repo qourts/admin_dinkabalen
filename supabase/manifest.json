@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "eventId": "dinkabalen-2026",
+  "timezone": "Asia/Manila",
+  "courts": 5,
+  "slotMinutes": 20,
+  "teamCodes": [
+    "HI-1",
+    "HI-2",
+    "HI-3",
+    "HI-4",
+    "HI-5",
+    "HI-6",
+    "D1-LA-1",
+    "D1-LA-2",
+    "D1-LA-3",
+    "D1-LA-4",
+    "D1-LB-1",
+    "D1-LB-2",
+    "D1-LB-3",
+    "D1-LB-4",
+    "D1-NA-1",
+    "D1-NA-2",
+    "D1-NA-3",
+    "D1-NA-4",
+    "D2-LA-1",
+    "D2-LA-2",
+    "D2-LA-3",
+    "D2-LA-4",
+    "D2-LB-1",
+    "D2-LB-2",
+    "D2-LB-3",
+    "D2-LB-4",
+    "D2-NA-1",
+    "D2-NA-2",
+    "D2-NA-3",
+    "D2-NA-4"
+  ],
+  "fixtures": [
+    {
+      "id": "HI-1 v HI-2",
+      "slot": 0,
+      "localTime": "18:00",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-1",
+        "HI-2"
+      ]
+    },
+    {
+      "id": "HI-3 v HI-4",
+      "slot": 0,
+      "localTime": "18:00",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-3",
+        "HI-4"
+      ]
+    },
+    {
+      "id": "HI-5 v HI-6",
+      "slot": 0,
+      "localTime": "18:00",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-5",
+        "HI-6"
+      ]
+    },
+    {
+      "id": "D2-LA-1 v D2-LA-2",
+      "slot": 0,
+      "localTime": "18:00",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D2-LA-1",
+        "D2-LA-2"
+      ]
+    },
+    {
+      "id": "D2-LA-3 v D2-LA-4",
+      "slot": 0,
+      "localTime": "18:00",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D2-LA-3",
+        "D2-LA-4"
+      ]
+    },
+    {
+      "id": "D1-LA-1 v D1-LA-2",
+      "slot": 1,
+      "localTime": "18:20",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D1-LA-1",
+        "D1-LA-2"
+      ]
+    },
+    {
+      "id": "D1-LB-1 v D1-LB-2",
+      "slot": 1,
+      "localTime": "18:20",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D1-LB-1",
+        "D1-LB-2"
+      ]
+    },
+    {
+      "id": "D1-LB-3 v D1-LB-4",
+      "slot": 1,
+      "localTime": "18:20",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D1-LB-3",
+        "D1-LB-4"
+      ]
+    },
+    {
+      "id": "D2-NA-1 v D2-NA-2",
+      "slot": 1,
+      "localTime": "18:20",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D2-NA-1",
+        "D2-NA-2"
+      ]
+    },
+    {
+      "id": "D2-NA-3 v D2-NA-4",
+      "slot": 1,
+      "localTime": "18:20",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D2-NA-3",
+        "D2-NA-4"
+      ]
+    },
+    {
+      "id": "HI-2 v HI-5",
+      "slot": 2,
+      "localTime": "18:40",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-2",
+        "HI-5"
+      ]
+    },
+    {
+      "id": "HI-1 v HI-4",
+      "slot": 2,
+      "localTime": "18:40",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-1",
+        "HI-4"
+      ]
+    },
+    {
+      "id": "HI-3 v HI-6",
+      "slot": 2,
+      "localTime": "18:40",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-3",
+        "HI-6"
+      ]
+    },
+    {
+      "id": "D1-NA-1 v D1-NA-2",
+      "slot": 2,
+      "localTime": "18:40",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D1-NA-1",
+        "D1-NA-2"
+      ]
+    },
+    {
+      "id": "D1-NA-3 v D1-NA-4",
+      "slot": 2,
+      "localTime": "18:40",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D1-NA-3",
+        "D1-NA-4"
+      ]
+    },
+    {
+      "id": "D1-LA-3 v D1-LA-4",
+      "slot": 3,
+      "localTime": "19:00",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D1-LA-3",
+        "D1-LA-4"
+      ]
+    },
+    {
+      "id": "D2-LA-1 v D2-LA-3",
+      "slot": 3,
+      "localTime": "19:00",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D2-LA-1",
+        "D2-LA-3"
+      ]
+    },
+    {
+      "id": "D2-LA-2 v D2-LA-4",
+      "slot": 3,
+      "localTime": "19:00",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D2-LA-2",
+        "D2-LA-4"
+      ]
+    },
+    {
+      "id": "D2-LB-1 v D2-LB-2",
+      "slot": 3,
+      "localTime": "19:00",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D2-LB-1",
+        "D2-LB-2"
+      ]
+    },
+    {
+      "id": "D2-LB-3 v D2-LB-4",
+      "slot": 3,
+      "localTime": "19:00",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D2-LB-3",
+        "D2-LB-4"
+      ]
+    },
+    {
+      "id": "HI-1 v HI-5",
+      "slot": 4,
+      "localTime": "19:20",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-1",
+        "HI-5"
+      ]
+    },
+    {
+      "id": "HI-2 v HI-3",
+      "slot": 4,
+      "localTime": "19:20",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-2",
+        "HI-3"
+      ]
+    },
+    {
+      "id": "HI-4 v HI-6",
+      "slot": 4,
+      "localTime": "19:20",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-4",
+        "HI-6"
+      ]
+    },
+    {
+      "id": "D1-LB-1 v D1-LB-3",
+      "slot": 4,
+      "localTime": "19:20",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D1-LB-1",
+        "D1-LB-3"
+      ]
+    },
+    {
+      "id": "D1-LB-2 v D1-LB-4",
+      "slot": 4,
+      "localTime": "19:20",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D1-LB-2",
+        "D1-LB-4"
+      ]
+    },
+    {
+      "id": "D1-LA-1 v D1-LA-3",
+      "slot": 5,
+      "localTime": "19:40",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D1-LA-1",
+        "D1-LA-3"
+      ]
+    },
+    {
+      "id": "D1-LA-2 v D1-LA-4",
+      "slot": 5,
+      "localTime": "19:40",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D1-LA-2",
+        "D1-LA-4"
+      ]
+    },
+    {
+      "id": "D2-LB-1 v D2-LB-3",
+      "slot": 5,
+      "localTime": "19:40",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D2-LB-1",
+        "D2-LB-3"
+      ]
+    },
+    {
+      "id": "D2-NA-1 v D2-NA-3",
+      "slot": 5,
+      "localTime": "19:40",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D2-NA-1",
+        "D2-NA-3"
+      ]
+    },
+    {
+      "id": "D2-NA-2 v D2-NA-4",
+      "slot": 5,
+      "localTime": "19:40",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D2-NA-2",
+        "D2-NA-4"
+      ]
+    },
+    {
+      "id": "HI-1 v HI-6",
+      "slot": 6,
+      "localTime": "20:00",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-1",
+        "HI-6"
+      ]
+    },
+    {
+      "id": "HI-2 v HI-4",
+      "slot": 6,
+      "localTime": "20:00",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-2",
+        "HI-4"
+      ]
+    },
+    {
+      "id": "HI-3 v HI-5",
+      "slot": 6,
+      "localTime": "20:00",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-3",
+        "HI-5"
+      ]
+    },
+    {
+      "id": "D1-NA-1 v D1-NA-3",
+      "slot": 6,
+      "localTime": "20:00",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D1-NA-1",
+        "D1-NA-3"
+      ]
+    },
+    {
+      "id": "D1-NA-2 v D1-NA-4",
+      "slot": 6,
+      "localTime": "20:00",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D1-NA-2",
+        "D1-NA-4"
+      ]
+    },
+    {
+      "id": "D1-LA-1 v D1-LA-4",
+      "slot": 7,
+      "localTime": "20:20",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D1-LA-1",
+        "D1-LA-4"
+      ]
+    },
+    {
+      "id": "D1-LA-2 v D1-LA-3",
+      "slot": 7,
+      "localTime": "20:20",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D1-LA-2",
+        "D1-LA-3"
+      ]
+    },
+    {
+      "id": "D2-LA-1 v D2-LA-4",
+      "slot": 7,
+      "localTime": "20:20",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D2-LA-1",
+        "D2-LA-4"
+      ]
+    },
+    {
+      "id": "D2-LA-2 v D2-LA-3",
+      "slot": 7,
+      "localTime": "20:20",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "LA",
+      "teams": [
+        "D2-LA-2",
+        "D2-LA-3"
+      ]
+    },
+    {
+      "id": "D2-LB-2 v D2-LB-4",
+      "slot": 7,
+      "localTime": "20:20",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D2-LB-2",
+        "D2-LB-4"
+      ]
+    },
+    {
+      "id": "HI-4 v HI-5",
+      "slot": 8,
+      "localTime": "20:40",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-4",
+        "HI-5"
+      ]
+    },
+    {
+      "id": "HI-1 v HI-3",
+      "slot": 8,
+      "localTime": "20:40",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-1",
+        "HI-3"
+      ]
+    },
+    {
+      "id": "HI-2 v HI-6",
+      "slot": 8,
+      "localTime": "20:40",
+      "court": 3,
+      "stage": "preliminary",
+      "category": "HI",
+      "teams": [
+        "HI-2",
+        "HI-6"
+      ]
+    },
+    {
+      "id": "D1-LB-1 v D1-LB-4",
+      "slot": 8,
+      "localTime": "20:40",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D1-LB-1",
+        "D1-LB-4"
+      ]
+    },
+    {
+      "id": "D1-LB-2 v D1-LB-3",
+      "slot": 8,
+      "localTime": "20:40",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D1-LB-2",
+        "D1-LB-3"
+      ]
+    },
+    {
+      "id": "D2-LB-1 v D2-LB-4",
+      "slot": 9,
+      "localTime": "21:00",
+      "court": 1,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D2-LB-1",
+        "D2-LB-4"
+      ]
+    },
+    {
+      "id": "D2-LB-2 v D2-LB-3",
+      "slot": 9,
+      "localTime": "21:00",
+      "court": 2,
+      "stage": "preliminary",
+      "category": "LB",
+      "teams": [
+        "D2-LB-2",
+        "D2-LB-3"
+      ]
+    },
+    {
+      "id": "D2-NA-1 v D2-NA-4",
+      "slot": 9,
+      "localTime": "21:00",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D2-NA-1",
+        "D2-NA-4"
+      ]
+    },
+    {
+      "id": "D2-NA-2 v D2-NA-3",
+      "slot": 9,
+      "localTime": "21:00",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D2-NA-2",
+        "D2-NA-3"
+      ]
+    },
+    {
+      "id": "HI-SF1",
+      "slot": 10,
+      "localTime": "21:20",
+      "court": 2,
+      "stage": "semifinal",
+      "category": "HI",
+      "teams": null
+    },
+    {
+      "id": "HI-SF2",
+      "slot": 10,
+      "localTime": "21:20",
+      "court": 3,
+      "stage": "semifinal",
+      "category": "HI",
+      "teams": null
+    },
+    {
+      "id": "D1-NA-1 v D1-NA-4",
+      "slot": 10,
+      "localTime": "21:20",
+      "court": 4,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D1-NA-1",
+        "D1-NA-4"
+      ]
+    },
+    {
+      "id": "D1-NA-2 v D1-NA-3",
+      "slot": 10,
+      "localTime": "21:20",
+      "court": 5,
+      "stage": "preliminary",
+      "category": "NA",
+      "teams": [
+        "D1-NA-2",
+        "D1-NA-3"
+      ]
+    },
+    {
+      "id": "LB-SF1",
+      "slot": 11,
+      "localTime": "21:40",
+      "court": 1,
+      "stage": "semifinal",
+      "category": "LB",
+      "teams": null
+    },
+    {
+      "id": "LB-SF2",
+      "slot": 11,
+      "localTime": "21:40",
+      "court": 2,
+      "stage": "semifinal",
+      "category": "LB",
+      "teams": null
+    },
+    {
+      "id": "LA-SF1",
+      "slot": 11,
+      "localTime": "21:40",
+      "court": 4,
+      "stage": "semifinal",
+      "category": "LA",
+      "teams": null
+    },
+    {
+      "id": "LA-SF2",
+      "slot": 11,
+      "localTime": "21:40",
+      "court": 5,
+      "stage": "semifinal",
+      "category": "LA",
+      "teams": null
+    },
+    {
+      "id": "HI-BRONZE",
+      "slot": 12,
+      "localTime": "22:00",
+      "court": 2,
+      "stage": "bronze",
+      "category": "HI",
+      "teams": null
+    },
+    {
+      "id": "HI-CHAMPIONSHIP",
+      "slot": 12,
+      "localTime": "22:00",
+      "court": 3,
+      "stage": "championship",
+      "category": "HI",
+      "teams": null
+    },
+    {
+      "id": "NA-SF1",
+      "slot": 12,
+      "localTime": "22:00",
+      "court": 4,
+      "stage": "semifinal",
+      "category": "NA",
+      "teams": null
+    },
+    {
+      "id": "NA-SF2",
+      "slot": 12,
+      "localTime": "22:00",
+      "court": 5,
+      "stage": "semifinal",
+      "category": "NA",
+      "teams": null
+    },
+    {
+      "id": "LB-BRONZE",
+      "slot": 13,
+      "localTime": "22:20",
+      "court": 1,
+      "stage": "bronze",
+      "category": "LB",
+      "teams": null
+    },
+    {
+      "id": "LB-CHAMPIONSHIP",
+      "slot": 13,
+      "localTime": "22:20",
+      "court": 2,
+      "stage": "championship",
+      "category": "LB",
+      "teams": null
+    },
+    {
+      "id": "LA-BRONZE",
+      "slot": 13,
+      "localTime": "22:20",
+      "court": 4,
+      "stage": "bronze",
+      "category": "LA",
+      "teams": null
+    },
+    {
+      "id": "LA-CHAMPIONSHIP",
+      "slot": 13,
+      "localTime": "22:20",
+      "court": 5,
+      "stage": "championship",
+      "category": "LA",
+      "teams": null
+    },
+    {
+      "id": "NA-BRONZE",
+      "slot": 14,
+      "localTime": "22:40",
+      "court": 4,
+      "stage": "bronze",
+      "category": "NA",
+      "teams": null
+    },
+    {
+      "id": "NA-CHAMPIONSHIP",
+      "slot": 14,
+      "localTime": "22:40",
+      "court": 5,
+      "stage": "championship",
+      "category": "NA",
+      "teams": null
+    }
+  ],
+  "fingerprintSha256": "e02180e7729174c56f8ac23f09b0aa1d5e397916a884b7876083f2f05ff35098",
+  "eventDate": "2026-12-05",
+  "startLocalTime": "18:00",
+  "venue": "Pickle Cave, Mabalacat, Pampanga"
+}
