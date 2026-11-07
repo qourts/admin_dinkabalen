@@ -13,6 +13,16 @@ const loser = r => r.teams[r.score[0] < r.score[1] ? 0 : 1];
 export function validateSnapshot(s, manifest) {
   const errors = [], fail = msg => errors.push(msg);
   if (!obj(s) || !obj(manifest)) return ["Snapshot or manifest is not an object."];
+  // This object is publicly readable. Reject unapproved fields (especially local
+  // change history, backup contents, emails, identity tokens and operator notes).
+  const allowedTop = new Set(["schemaVersion","eventId","scheduleFingerprint","eventDate",
+    "timeZone","sourceRevision","sourceInstanceId","criticalReviews","fixtures",
+    "roster","results","qualifications"]);
+  for (const key of Object.keys(s)) if (!allowedTop.has(key)) fail("Unexpected public field: " + key);
+  if (s.qualifications !== undefined && (!obj(s.qualifications) ||
+      Object.entries(s.qualifications).some(([cat,entry]) => !["HI","LA","LB","NA"].includes(cat) ||
+        !obj(entry) || Object.keys(entry).some(key => !["committeeApproved","decisionReason"].includes(key)))))
+    fail("Unapproved qualification metadata.");
   if (s.schemaVersion !== 1) fail("Unsupported snapshot version.");
   if (s.eventId !== manifest.eventId) fail("Event identity mismatch.");
   if (s.scheduleFingerprint !== manifest.fingerprintSha256) fail("Schedule fingerprint mismatch.");
@@ -29,7 +39,9 @@ export function validateSnapshot(s, manifest) {
     if (Object.keys(s.roster).length !== 30) fail("Roster must contain exactly 30 slots.");
     for (const code of Object.keys(s.roster)) if (!codes.has(code)) fail("Unknown roster slot: " + code);
     for (const code of manifest.teamCodes) {
-      const p = s.roster[code]?.players;
+      const entry = s.roster[code];
+      if (!obj(entry) || Object.keys(entry).some(key => key !== "players")) fail("Unapproved roster metadata: " + code);
+      const p = entry?.players;
       if (!Array.isArray(p) || p.length !== 2 || !p.every(validName) || (!!p[0]) !== (!!p[1])) fail("Invalid pair: " + code);
       else if (p[0] && p[0].toLowerCase() === p[1].toLowerCase()) fail("Identical partner names: " + code);
       else if (p.some(x=> /^HI Player \d[A-B]$/.test(x))) fail("Placeholder names: " + code);
@@ -40,6 +52,8 @@ export function validateSnapshot(s, manifest) {
     const f = fixtures.get(id);
     if (!f) { fail("Unknown match ID: " + id); continue; }
     if (!obj(r)) { fail("Malformed match: " + id); continue; }
+    if (Object.keys(r).some(key => !["status","score","teams","needsReview","underReview"].includes(key)))
+      fail("Unapproved result metadata: " + id);
     if (r.needsReview || r.underReview) fail("Unresolved review: " + id);
     if (!["scheduled","live","completed"].includes(r.status)) fail("Invalid status: " + id);
     if (r.status === "scheduled" && r.score !== undefined) fail("Scheduled match has a score: " + id);
