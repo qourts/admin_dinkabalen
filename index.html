@@ -770,7 +770,7 @@ body.admin .op-f>.btn{min-height:44px}
 .reg-wrap{padding:26px max(24px,3vw) 70px;max-width:1720px;margin:auto;color:#0b2039}
 .reg-intro{background:linear-gradient(115deg,#0a1c36,#1a526a);color:white;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:30px}
 .reg-eyebrow{color:#c6fa16;text-transform:uppercase;font-size:11px;font-weight:900;letter-spacing:2px}
-.reg-intro h1{font-family:inherit;font-weight:900;font-size:clamp(27px,3vw,46px);line-height:1.05;margin:12px 0}
+.reg-intro h1{font-family:inherit;font-weight:900;font-size:clamp(27px,3vw,46px);line-height:1.05;margin:12px 0;color:#fff}
 .reg-intro h1 span{color:#c6f719}
 .reg-intro p{font-size:14px;max-width:660px;line-height:1.55;color:#d5e6f5}
 .reg-stats{display:flex;gap:12px;flex-wrap:wrap}
@@ -1654,7 +1654,7 @@ async function readImport(file) {
   pendingImport = { inc, cur: storeNow(), name: file.name, exportedAt: obj.exportedAt || null };
   render(true);
 }
-const importKind = ({ inc, cur }) => (sameData(inc.results,cur.results) && sameData(inc.rosterOverrides || {},cur.rosterOverrides || {}) ? 'same' : inc.revision > cur.revision ? 'newer' : inc.revision === cur.revision ? 'conflict' : 'older');
+const importKind = ({ inc, cur }) => (inc.revision > cur.revision ? 'newer' : inc.revision < cur.revision ? 'older' : (sameData(inc.results,cur.results) && sameData(inc.rosterOverrides || {},cur.rosterOverrides || {}) && sameData(inc.history,cur.history) && sameData(inc.publication,cur.publication) ? 'same' : 'conflict'));
 function importPanel() {
   const { inc, cur, name, exportedAt } = pendingImport, kind = importKind(pendingImport);
   const ids = [...new Set([...Object.keys(cur.results), ...Object.keys(inc.results)])].filter(id => !sameData(cur.results[id], inc.results[id]))
