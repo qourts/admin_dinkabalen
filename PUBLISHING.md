@@ -11,7 +11,13 @@
 1. On the authoritative laptop, export a current JSON backup. Resolve critical reviews, qualification decisions, and discrepancies.
 2. Select **Prepare verified export** in the private Admin. Confirm its revision and result count. Save the resulting Dinkabalen-Portal.html in a staging folder. Treat it as intermediate only.
 3. Obtain the CURRENT public Player index.html from qourts/dinkabalen. Avoid using an outdated downloaded copy for revision comparison.
-4. Run the private Node.js sanitizer with the FOUR paths in this exact order: the private stabilized baseline HTML, the intermediate candidate HTML, the current public index.html, and the new proposed public index.html.
+4. **Simplified preparation (preferred):** with Node.js 18+ and internet available, run from the private Admin repository:
+
+    node scripts/prepare-publication.mjs CANDIDATE.html NEW-PLAYER-INDEX.html
+
+    The helper fetches the current public `qourts/dinkabalen` `index.html`, runs the guarded sanitizer locally, and writes the proposed read-only HTML plus a SHA-256 manifest. It refuses to overwrite an existing output. It does **not** publish, modify the browser log, or send private results to GitHub. Internet is needed only to fetch the current public file. The live GitHub fetch has not yet been exercised on the tournament laptop.
+    
+    **Manual fallback:** Run the private sanitizer with the FOUR paths in this exact order: the private stabilized baseline HTML, the intermediate candidate HTML, the current public index.html, and the new proposed public index.html.
 
     node scripts/sanitize-publication.mjs BASELINE.html CANDIDATE.html CURRENT-PUBLIC.html NEW-PUBLIC.html
 
