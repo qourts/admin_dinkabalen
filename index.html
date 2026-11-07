@@ -1154,7 +1154,7 @@ const logoSrc = () => esc($('.brand img').src);
 const rankingText = () => RANKING.filter(k => CRITERIA[k]).map(k => CRITERIA[k].label + (CRITERIA[k].higher ? '' : ' (fewer is better)')).join(', then ');
 const rosterText = code => { const r = rosterOf(code); return [r.name, r.players.join(' & ')].filter(Boolean).join(' · '); };
 const teamText = code => norm(code + ' ' + rosterText(code));
-const label = code => rosterText(code) || code; // player names first; the code when no roster is set
+const label = code => /^HI-[1-6]$/.test(code) && rosterText(code).startsWith('HI Player ') ? code : (rosterText(code) || code); // player names first; the code when no roster is set
 const sideName = (m, i) => (i ? m.b : m.a) || placeholder(m, i);
 const where = m => (m.stage === 'preliminary' ? m.group : `${m.cat} ${ROUNDS[m.round]}`);
 const teamMatches = code => MATCHES.filter(m => m.a === code || m.b === code).sort(byTime);
@@ -1921,7 +1921,7 @@ $('#app').addEventListener('click', e => { const b = e.target.closest('.mybtn');
 $('#ribbon').hidden = !demo;
 document.body.classList.add('admin');
 document.title = TOURNAMENT.name + ' · Match Control Admin';
-$('#foot').innerHTML = `<div class="foot-in"><span><b>${esc(TOURNAMENT.name)}</b> · ${esc(TOURNAMENT.venue)}, ${esc(TOURNAMENT.address)}</span><span>This page does not update by itself. Reload for the latest published results.</span></div>`;
+$('#foot').innerHTML = `<div class="foot-in"><span><b>${esc(TOURNAMENT.name)}</b> · ${esc(TOURNAMENT.venue)}, ${esc(TOURNAMENT.address)}</span><span>Results are local to this device. Back up regularly; player updates require separate GitHub deployment.</span></div>`;
 addEventListener('hashchange', () => render(false));
 // Another tab on this computer (e.g. the portal on the venue TV) reloads when the operator console saves a result.
 addEventListener('storage', e => { if (e.key === STORE_KEY) location.reload(); });
